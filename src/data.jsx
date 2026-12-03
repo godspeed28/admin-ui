@@ -27,12 +27,12 @@ export const bills = [
 ];
 
 export const expensesBreakdowns = [
-  { id: 1, category: "Housing", amount: 250, percentage: 15, icon: <Icon.House className="text-defaultBlack" />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
-  { id: 2, category: "Food", amount: 350, percentage: 8, icon: <Icon.Food className="text-defaultBlack" />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
-  { id: 3, category: "Transportation", amount: 50, percentage: 12, icon: <Icon.Transport className="text-defaultBlack" />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
-  { id: 4, category: "Entertainment", amount: 80, percentage: 15, icon: <Icon.Gamepad className="text-defaultBlack" />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
-  { id: 5, category: "Shopping", amount: 420, percentage: 25, icon: <Icon.Shopping className="text-defaultBlack" />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
-  { id: 6, category: "Others", amount: 650, percentage: 23, icon: <Icon.Other className="text-defaultBlack" />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
+  { id: 1, category: "Housing", amount: 250, percentage: 15, icon: <Icon.House />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
+  { id: 2, category: "Food", amount: 350, percentage: 8, icon: <Icon.Food />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
+  { id: 3, category: "Transportation", amount: 50, percentage: 12, icon: <Icon.Transport />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
+  { id: 4, category: "Entertainment", amount: 80, percentage: 15, icon: <Icon.Gamepad />, arrow: <Icon.ArrowDown size={16} className="text-special-green" /> },
+  { id: 5, category: "Shopping", amount: 420, percentage: 25, icon: <Icon.Shopping />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
+  { id: 6, category: "Others", amount: 650, percentage: 23, icon: <Icon.Other />, arrow: <Icon.ArrowUp size={16} className="text-special-red" /> },
 ];
 
 export const expensesStatistics = [
@@ -57,8 +57,8 @@ export const transactions = [
 ];
 
 export const balances = [
-  { id: 1, bankName: "Master Card", branchName: "", accountType: "Credit Card", accountNumber: "3388 4556 8860 80000", balance: 25000, logo: <Icon.Mastercard /> },
-  { id: 2, bankName: "AB Bank Ltd.", branchName: "Park Street Branch", accountType: "Checking", accountNumber: "693 456 69 90000", balance: 25000, logo: <Icon.Visa /> },
+  { id: 1, bankName: "Master Card", branchName: "", accountType: "Credit Card", accountNumber: "3388 4556 8860 80000", balance: 25000, logo: <Icon.Mastercard width={40} /> },
+  { id: 2, bankName: "AB Bank Ltd.", branchName: "Park Street Branch", accountType: "Checking", accountNumber: "693 456 69 90000", balance: 25000, logo: <Icon.Visa width={40} /> },
   { id: 3, bankName: "Brac Bank Ltd", branchName: "", accountType: "Saving", accountNumber: "133 456 886 80000", balance: 25000, logo: "" },
   { id: 4, bankName: "AB Bank Ltd", branchName: "", accountType: "Investment", accountNumber: "698 456 866 20000", balance: 25000, logo: "" },
   { id: 5, bankName: "Loan", branchName: "", accountType: "City Bank Ltd", accountNumber: "363 456 896 60000", balance: 25000, logo: "" },
