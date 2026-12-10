@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import Card from "../Elements/Card";
 import { BarChart } from "@mui/x-charts/BarChart";
+import { ThemeContext } from "../../context/themeContext";
 
 function CardStatistic(props) {
   const { data } = props;
+  const { theme } = useContext(ThemeContext);
 
   return (
     <>
@@ -19,7 +21,7 @@ function CardStatistic(props) {
                 {
                   dataKey: "amountThisWeek",
                   label: "This week",
-                  color: "#299d91",
+                  color: theme.color,
                 },
                 {
                   dataKey: "amountLastWeek",

@@ -4,9 +4,12 @@ import MobileStepper from "@mui/material/MobileStepper";
 import Button from "@mui/material/Button";
 import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import { ThemeContext } from "../../context/themeContext";
 
 export default function DotsMobileStepper(props) {
   const { data } = props;
+  // dialiaskan jadi themeMode agar tidak bentrok dengan theme milik MUI
+  const { theme: themeMode } = React.useContext(ThemeContext);
 
   const theme = useTheme();
   const [activeStep, setActiveStep] = React.useState(0);
@@ -28,11 +31,11 @@ export default function DotsMobileStepper(props) {
         position="static"
         activeStep={activeStep}
         sx={{
-          "& .MuiMobileStepper-dot": {
-            backgroundColor: "var(--color-gray-03)",
-          },
+          maxWidth: "400",
+          flexGrow: 1,
+          "& .MuiMobileStepper-dot": { backgroundColor: "darkgray" },
           "& .MuiMobileStepper-dotActive": {
-            backgroundColor: "var(--color-primary)",
+            backgroundColor: themeMode.color,
           },
         }}
         nextButton={
@@ -40,14 +43,10 @@ export default function DotsMobileStepper(props) {
             size="small"
             onClick={handleNext}
             disabled={activeStep === data.length - 1}
-            sx={{ color: "var(--color-defaultBlack)" }}
+            sx={{ color: "black" }}
           >
             Next
-            {theme.direction === "rtl" ? (
-              <KeyboardArrowLeft />
-            ) : (
-              <KeyboardArrowRight />
-            )}
+            {theme.direction === "rtl" ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
           </Button>
         }
         backButton={
@@ -55,13 +54,9 @@ export default function DotsMobileStepper(props) {
             size="small"
             onClick={handleBack}
             disabled={activeStep === 0}
-            sx={{ color: "var(--color-defaultBlack)" }}
+            sx={{ color: "black" }}
           >
-            {theme.direction === "rtl" ? (
-              <KeyboardArrowRight />
-            ) : (
-              <KeyboardArrowLeft />
-            )}
+            {theme.direction === "rtl" ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
             Back
           </Button>
         }
