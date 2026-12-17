@@ -1,15 +1,23 @@
-import React from 'react'
+import React,{useState}from 'react'
 import LabeledInput from '../Elements/LabeledInput'
 import CheckBox from '../Elements/CheckBox'
 import Button from '../Elements/Button'
 import { Link } from "react-router-dom";
 
-function FormSignIn() {
+function FormSignIn({onSubmit}) {
+  const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+
+const handleSubmit = (e) => {
+  e.preventDefault();
+  onSubmit(email, password);
+};
+
   return (
     <>
               {/* form start */}
         <div className="mt-16">
-          <form action="">
+          <form action=""onSubmit={handleSubmit}>
             <div className="mb-6">
               {/* input start */}
              <LabeledInput
@@ -19,6 +27,8 @@ function FormSignIn() {
                 placeholder="hello@example.com"
                 name="email"
                 id="email"
+                value={email}
+onChange={(e) => setEmail(e.target.value)}
              />
               {/* input end */}
             </div>
@@ -30,6 +40,8 @@ function FormSignIn() {
                 placeholder="************"
                 name="password"
                 id="password"
+                value={password}
+onChange={(e) => setPassword(e.target.value)}
              />
             </div>
             <div className="mb-3">
@@ -51,7 +63,7 @@ function FormSignIn() {
         {/* teks end */}
         {/* sign in with google start */}
         <div className="mb-8">
-         <Button type="button" variant="secondary">
+         <Button type="submit" variant="secondary">
   <span className="flex items-center justify-center">
 		<svg
 	    className="h-6 w-6 mr-2"
