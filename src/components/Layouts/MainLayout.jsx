@@ -1,4 +1,3 @@
-import React, { useContext } from "react";
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import NotificationsIcon from "@mui/icons-material/Notifications";
@@ -7,6 +6,8 @@ import { NavLink } from "react-router-dom";
 import { ThemeContext } from "../../context/themeContext";
 import { AuthContext } from "../../context/authContext";
 import { logoutService } from "../../services/authService";
+import React, { useContext, useEffect, useState } from "react"; // ganti baris import React
+import AppSnackbar from "../Elements/AppSnackbar";
 
 function MainLayout(props) {
   const { children } = props;
@@ -22,6 +23,14 @@ const handleLogout = async () => {
     }
   }
 };
+
+const [showSuccess, setShowSuccess] = useState(
+  () => sessionStorage.getItem("loginSuccess") === "true"
+);
+
+useEffect(() => {
+  sessionStorage.removeItem("loginSuccess"); // agar tidak muncul lagi
+}, []);
 
   const themes = [
     { name: "theme-green", bgcolor: "bg-[#299D91]", color: "#299D91" },
@@ -111,24 +120,30 @@ const handleLogout = async () => {
         </aside>
 
         <div className="bg-special-mainBg flex-1 flex flex-col">
-          <div className="border border-b border-gray-05 px-6 py-7 flex justify-between items-center">
-            <div className="flex items-center">
-              <div className="font-bold text-2xl me-6">{user?.name}</div>
-              <div className="text-gray-03 flex">
-                <Icon.ChevronRight size={20} />
-                <span>May 19, 2023</span>
-              </div>
-            </div>
-            <div className="flex items-center">
-              <div className="me-10">
-                <NotificationsIcon className="text-primary scale-110" />
-              </div>
-              <Input backgroundColor="bg-white" border="border-white" />
-            </div>
-          </div>
+        <header className="border border-b border-gray-05 px-6 py-7 flex justify-between items-center">
+  <div className="flex items-center">
+    <div className="font-bold text-2xl me-6">{user?.name}</div>
+    <div className="text-gray-03 flex">
+      <Icon.ChevronRight size={20} />
+      <span>May 19, 2023</span>
+    </div>
+  </div>
+  <div className="flex items-center">
+    <div className="me-10">
+      <NotificationsIcon className="text-primary scale-110" />
+    </div>
+    <Input backgroundColor="bg-white" border="border-white" />
+  </div>
+</header>
           <div className="flex-1 px-6 py-4">{children}</div>
         </div>
       </div>
+      <AppSnackbar
+  open={showSuccess}
+  message="Login Success"
+  severity="success"
+  onClose={() => setShowSuccess(false)}
+/>
     </>
   );
 }

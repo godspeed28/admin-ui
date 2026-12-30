@@ -18,14 +18,15 @@ function SignIn() {
     setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
-  const handleLogin = async (email, password) => {
-    try {
-      const { refreshToken } = await loginService(email, password);
-      login(refreshToken);
-    } catch (err) {
-      setSnackbar({ open: true, message: err.msg, severity: "error" });
-    }
-  };
+ const handleLogin = async (email, password) => {
+  try {
+    const { refreshToken } = await loginService(email, password);
+    sessionStorage.setItem("loginSuccess", "true");
+    login(refreshToken);
+  } catch (err) {
+    setSnackbar({ open: true, message: err.msg, severity: "error" });
+  }
+};
 
   return (
     <AuthLayout>
